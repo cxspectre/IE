@@ -1,26 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=General+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
+@theme {
+  --color-ie-blue: #2A7FFF;
+  --color-ie-cyan: #18C8D8;
+  --color-ie-base: #F7F9FC;
+  --color-ie-coral: #FF6B6B;
+  --color-ie-violet: #8B5CF6;
+  --color-ie-blue-light: #4A9FFF;
+  --color-ie-blue-dark: #1E5FCC;
+  --color-ie-cyan-light: #3DD8E8;
+  --color-ie-cyan-dark: #0FA5B5;
+  --color-ie-gray-750: #374151;
+  
+  --color-ie-gray-50: #F7F9FC;
+  --color-ie-gray-100: #F1F5F9;
+  --color-ie-gray-200: #E2E8F0;
+  --color-ie-gray-300: #CBD5E1;
+  --color-ie-gray-400: #94A3B8;
+  --color-ie-gray-500: #64748B;
+  --color-ie-gray-600: #475569;
+  --color-ie-gray-700: #334155;
+  --color-ie-gray-800: #1E293B;
+  --color-ie-gray-900: #0F172A;
+  
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+  --font-family-general: 'General Sans', system-ui, sans-serif;
+  
+  --background-image-ie-gradient: linear-gradient(135deg, #2A7FFF 0%, #18C8D8 100%);
+  --background-image-ie-gradient-light: linear-gradient(135deg, #4A9FFF 0%, #3DD8E8 100%);
+  --background-image-ie-gradient-subtle: linear-gradient(135deg, #F7F9FC 0%, #E2E8F0 100%);
+  --background-image-hero-gradient: linear-gradient(135deg, #FFFFFF 0%, #F7F9FC 50%, #E2E8F0 100%);
+  
+  --box-shadow-ie-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --box-shadow-ie-glow: 0 0 20px rgba(42, 127, 255, 0.3);
+  --box-shadow-ie-glow-cyan: 0 0 20px rgba(24, 200, 216, 0.3);
+  --box-shadow-ie-card: 0 4px 16px 0 rgba(0, 0, 0, 0.1);
+  
+  --backdrop-blur-ie: 16px;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-fade-in: fadeIn 0.6s ease-out;
+  --animate-slide-up: slideUp 0.6s ease-out;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F7F9FC;
+  --foreground: #1E293B;
+  --ie-blue: #2A7FFF;
+  --ie-cyan: #18C8D8;
+  --ie-base: #F7F9FC;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glass morphism utility classes */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #2A7FFF, #18C8D8);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #1E5FCC, #0FA5B5);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--ie-blue);
+  outline-offset: 2px;
+}
+
+/* Selection styles */
+::selection {
+  background: rgba(42, 127, 255, 0.2);
+  color: var(--foreground);
+}
+
+/* Prevent text selection on buttons and interactive elements */
+button,
+a,
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Allow text selection in content areas */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span,
+div {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Global section spacing baseline */
+section {
+  @apply py-20 md:py-28;
+}
+
+/* Gradient text utility */
+.bg-grad-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-sky-600 to-cyan-500;
+}
+
+/* Motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .motion,
+  [class*="animate-"],
+  [class*="transition-"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Optimized animation timing */
+.motion-optimized {
+  transition: all 200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Keyframes for animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 20px rgba(42, 127, 255, 0.3); }
+  100% { box-shadow: 0 0 30px rgba(42, 127, 255, 0.6); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
